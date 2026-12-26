@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+dist/
+client/dist/
+server/dist/
+
+# Environment
+.env
+.env.local
+client/.env
+client/.env.local
+server/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Big PDFs and design docs — not for git
+_docs/
+*.pdf
+
+# Uploads / temp
+server/uploads/
+uploads/
+
+# Lockfiles from non-npm
+yarn.lock
+pnpm-lock.yaml

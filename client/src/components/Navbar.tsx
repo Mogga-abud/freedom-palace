@@ -116,69 +116,58 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Full-screen mobile menu overlay */}
+      {/* Drop-down mobile menu panel */}
       {open && (
-        <div
-          className="lg:hidden fixed inset-0 z-50 h-[100dvh] bg-warmwhite flex flex-col"
-          role="dialog"
-          aria-modal="true"
-        >
-          {/* Top bar */}
-          <div className="w-full px-4 sm:px-6 h-20 flex items-center justify-between border-b border-softgrey shrink-0">
-            <Link
-              to="/"
-              aria-label="Freedom Palace home"
-              onClick={() => setOpen(false)}
-              className="flex items-center"
-            >
-              <BrandMark size={44} />
-            </Link>
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="text-navy p-2"
-            >
-              <X size={28} />
-            </button>
-          </div>
+        <>
+          {/* Translucent backdrop below the header */}
+          <div
+            className="lg:hidden fixed inset-0 top-20 z-40 bg-navy/40 backdrop-blur-[2px]"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
 
-          {/* Nav links — proper flex sizing so they always show */}
-          <nav className="flex-1 min-h-0 overflow-y-auto px-6 py-6 flex flex-col gap-1">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === '/'}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `block py-4 text-base uppercase tracking-wider border-b border-softgrey/60 transition-colors ${
-                    isActive ? 'text-gold' : 'text-navy hover:text-gold'
-                  }`
-                }
+          {/* Menu panel itself */}
+          <div
+            className="lg:hidden absolute left-0 right-0 top-full z-50 bg-warmwhite border-t border-b border-softgrey shadow-[0_24px_40px_-16px_rgba(16,28,44,0.35)]"
+            role="dialog"
+            aria-modal="false"
+          >
+            <nav className="px-6 py-4 flex flex-col">
+              {links.map((l) => (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.to === '/'}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    `block py-3.5 text-sm uppercase tracking-wider border-b border-softgrey/70 last:border-b-0 transition-colors ${
+                      isActive ? 'text-gold' : 'text-navy hover:text-gold'
+                    }`
+                  }
+                >
+                  {l.label}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="px-6 py-4 border-t border-softgrey bg-softgrey/40 space-y-3">
+              <a
+                href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`}
+                className="flex items-center justify-center gap-2 text-sm text-navy"
               >
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          {/* Bottom CTA */}
-          <div className="px-6 py-5 border-t border-softgrey shrink-0 bg-warmwhite">
-            <a
-              href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`}
-              className="flex items-center justify-center gap-2 text-sm text-navy mb-3"
-            >
-              <Phone size={16} />
-              {siteConfig.phonePrimary}
-            </a>
-            <Link
-              to="/accommodation"
-              onClick={() => setOpen(false)}
-              className="btn-gold w-full text-sm"
-            >
-              Book Now
-            </Link>
+                <Phone size={16} />
+                {siteConfig.phonePrimary}
+              </a>
+              <Link
+                to="/accommodation"
+                onClick={() => setOpen(false)}
+                className="btn-gold w-full text-sm"
+              >
+                Book Now
+              </Link>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

@@ -6,7 +6,6 @@ import { ReservationForm } from '../components/ReservationForm';
 import { api } from '../lib/api';
 import { MenuItem } from '../types';
 import { menuFallback } from '../data/menuFallback';
-import { siteConfig } from '../config/siteConfig';
 import { whatsappLink, whatsappMessages } from '../lib/whatsapp';
 import { useReveal } from '../hooks/useReveal';
 
@@ -45,10 +44,9 @@ export default function Restaurant() {
     <>
       <Seo
         title="Restaurant"
-        description="Freedom Palace restaurant — local and international dishes, snacks, and refreshments in Adjumani."
+        description="Freedom Palace restaurant — local and international dishes, snacks, and refreshments in Adjumani. Open 24 hours."
       />
 
-      {/* HERO */}
       <section className="relative h-[65vh] min-h-[480px] flex items-center justify-center overflow-hidden">
         <img
           src="/images/food-hero.jpg"
@@ -73,7 +71,6 @@ export default function Restaurant() {
         </div>
       </section>
 
-      {/* MENU */}
       <section className="relative py-20">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-[0.06]"
@@ -86,15 +83,12 @@ export default function Restaurant() {
             <SectionHeading
               eyebrow="Menu"
               title="Explore Our Menu"
-              description="Prices in UGX. Menu is subject to availability."
+              description="Prices in UGX. Menu is subject to availability. Open 24 hours."
             />
           </div>
 
           {tabsToShow.length > 0 && (
-            <div
-              ref={tabsRef}
-              className="flex flex-wrap justify-center gap-2 mb-10"
-            >
+            <div ref={tabsRef} className="flex flex-wrap justify-center gap-2 mb-10">
               {tabsToShow.map((c, i) => (
                 <button
                   key={c}
@@ -144,18 +138,17 @@ export default function Restaurant() {
         </div>
       </section>
 
-      {/* RESERVATIONS */}
       <section className="bg-softgrey/60 py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Reservations"
             title="Reserve a Table"
-            description="Reserve by form or WhatsApp. Opening hours to be confirmed."
+            description="Open 24 hours. Reserve by form — or send your reservation directly on WhatsApp."
           />
           <div className="bg-white border border-softgrey p-8">
             <ReservationForm />
             <div className="mt-6 pt-6 border-t border-softgrey text-center">
-              <p className="text-sm text-charcoal/70 mb-3">Prefer WhatsApp?</p>
+              <p className="text-sm text-charcoal/70 mb-3">Prefer WhatsApp directly?</p>
               <a
                 href={whatsappLink(whatsappMessages.reserveTable)}
                 target="_blank"
@@ -172,7 +165,6 @@ export default function Restaurant() {
   );
 }
 
-/** One menu card that reveals itself in 3D when scrolled into view */
 function MenuRow({ item, index }: { item: MenuItem; index: number }) {
   const [ref, visible] = useReveal<HTMLDivElement>();
   const delayClass = `reveal-d${(index % 6) + 1}`;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BedDouble, UtensilsCrossed, Wine, MapPin, Phone, Clock, Star, Coffee } from 'lucide-react';
+import { BedDouble, UtensilsCrossed, Wine, MapPin, Phone, Clock, Star, Coffee, MessageCircle } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { SectionHeading } from '../components/SectionHeading';
 import { RoomCard } from '../components/RoomCard';
@@ -9,12 +9,6 @@ import { api } from '../lib/api';
 import { Room } from '../types';
 import { siteConfig } from '../config/siteConfig';
 import { whatsappLink, whatsappMessages } from '../lib/whatsapp';
-
-const SAMPLE_TESTIMONIALS = [
-  { name: 'Sample Guest A', role: 'Weekend stay', text: 'Sample review text - replace with a real guest testimonial once collected.' },
-  { name: 'Sample Guest B', role: 'Dinner at the restaurant', text: 'Sample review text - replace with a real guest testimonial once collected.' },
-  { name: 'Sample Guest C', role: 'Evening at the bar', text: 'Sample review text - replace with a real guest testimonial once collected.' }
-];
 
 const SERVICES = [
   { icon: BedDouble, title: 'Accommodation', blurb: 'Comfortable rooms, modern facilities, and a relaxing environment with professional guest services.', to: '/accommodation' },
@@ -26,8 +20,26 @@ const WHY = [
   { icon: BedDouble, label: 'Comfortable accommodation' },
   { icon: UtensilsCrossed, label: 'Quality food and beverages' },
   { icon: Star, label: 'Welcoming hospitality' },
-  { icon: Clock, label: 'Convenient reservations' },
+  { icon: Clock, label: 'Open 24 hours' },
   { icon: Coffee, label: 'Professional service' }
+];
+
+const EXPERIENCE_HIGHLIGHTS = [
+  {
+    title: 'Dining & Restaurant',
+    text: 'Local and international dishes, fresh juices, and refreshing drinks prepared with care.',
+    icon: UtensilsCrossed
+  },
+  {
+    title: 'Bar & Lounge',
+    text: 'Relaxed atmosphere, cold beers, wines, spirits, and social entertainment.',
+    icon: Wine
+  },
+  {
+    title: 'Accommodation',
+    text: 'Comfortable rooms with modern facilities and 24-hour guest support.',
+    icon: BedDouble
+  }
 ];
 
 export default function Home() {
@@ -44,7 +56,7 @@ export default function Home() {
     <>
       <Seo
         title="Premium Hotel & Hospitality"
-        description="Freedom Palace - comfortable accommodation, quality dining, and a welcoming bar experience in Adjumani."
+        description="Freedom Palace - comfortable accommodation, quality dining, and a welcoming bar experience in Adjumani. Open 24 hours."
       />
 
       <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center text-center">
@@ -59,12 +71,12 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-navy/60" />
         <div className="relative max-w-3xl px-4">
-          <p className="text-xs uppercase tracking-[0.4em] text-gold mb-6">Food - Drinks - Accommodation</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-gold mb-6">Food • Drinks • Accommodation</p>
           <h1 className="font-serif text-5xl md:text-6xl text-warmwhite leading-tight">
             Experience Comfort.<br />Discover Exceptional Hospitality.
           </h1>
           <p className="mt-6 text-warmwhite/85 text-lg leading-relaxed">
-            Comfortable accommodation, quality dining, and a welcoming bar - all at Freedom Palace.
+            Comfortable accommodation, quality dining, and a welcoming bar — all at Freedom Palace, open 24 hours.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/accommodation" className="btn-gold">Explore Our Rooms</Link>
@@ -212,29 +224,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* GUEST EXPERIENCES — honest, no fake reviews */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Guest Voices"
-            title="What Guests Are Saying"
-            description="Sample content - replace with verified guest reviews when available."
+            eyebrow="Guest Experiences"
+            title="What Guests Enjoy at Freedom Palace"
+            description="Real highlights of our hospitality — and we welcome your feedback."
           />
-          <div className="grid md:grid-cols-3 gap-8">
-            {SAMPLE_TESTIMONIALS.map((t) => (
-              <blockquote key={t.name} className="bg-white p-8 border border-softgrey">
-                <div className="flex gap-1 mb-4">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} size={14} className="text-gold fill-current" />
-                  ))}
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            {EXPERIENCE_HIGHLIGHTS.map((exp) => {
+              const Icon = exp.icon;
+              return (
+                <div key={exp.title} className="bg-white p-8 border border-softgrey">
+                  <Icon size={26} className="text-gold" />
+                  <h3 className="mt-4 font-serif text-2xl text-navy">{exp.title}</h3>
+                  <p className="mt-2 text-sm text-charcoal/70 leading-relaxed">{exp.text}</p>
                 </div>
-                <p className="text-charcoal/80 leading-relaxed italic">"{t.text}"</p>
-                <footer className="mt-6 text-sm">
-                  <p className="font-medium text-navy">{t.name}</p>
-                  <p className="text-charcoal/60">{t.role}</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-wider text-gold">Sample - replace with real review</p>
-                </footer>
-              </blockquote>
-            ))}
+              );
+            })}
+          </div>
+
+          <div className="bg-white border border-softgrey p-8 text-center max-w-2xl mx-auto">
+            <MessageCircle size={30} className="mx-auto text-gold" />
+            <h3 className="mt-4 font-serif text-2xl text-navy">Share Your Experience</h3>
+            <p className="mt-2 text-sm text-charcoal/70">
+              Have you visited Freedom Palace? We would love to hear from you.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={whatsappLink('Hello Freedom Palace, I would like to share my experience.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                Send Feedback on WhatsApp
+              </a>
+              <Link to="/contact" className="btn-outline">
+                Contact Us
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -252,7 +281,7 @@ export default function Home() {
           <div>
             <Clock size={24} className="mx-auto text-gold" />
             <p className="mt-3 text-sm text-warmwhite/70">
-              Reception: {siteConfig.openingHours.reception !== 'PLACEHOLDER_RECEPTION_HOURS' ? siteConfig.openingHours.reception : 'Hours to be confirmed'}
+              Open 24 hours
             </p>
           </div>
         </div>

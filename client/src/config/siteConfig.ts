@@ -1,22 +1,20 @@
 /**
  * FREEDOM PALACE — SITE CONFIGURATION
  *
- * Verified (from PDFs):
+ * Verified info:
  *   - Name: FREEDOM PALACE
- *   - Tagline: Bar & Restaurant
+ *   - Tagline: Bar & Restaurant (Food • Drinks • Accommodation)
  *   - Location: Lajopi Cesia, Adjumani town, Uganda
  *   - Phones: 0790 167 906 / 0748 925 062
  *   - Email: freedompalace256@gmail.com
- *
- * PLACEHOLDER — replace when confirmed:
- *   - opening hours, Google Maps embed, social URLs
+ *   - Opening hours: Open 24 hours
  */
 export const siteConfig = {
   name: 'Freedom Palace',
   tagline: 'Bar & Restaurant',
   taglineLong: 'Food • Drinks • Accommodation',
 
-  // WhatsApp in international format (drop leading 0, add +256)
+  // WhatsApp in international format (leading 0 dropped, +256 added)
   whatsappNumber: '+256790167906',
 
   // Contact — verified
@@ -26,17 +24,17 @@ export const siteConfig = {
   email: 'freedompalace256@gmail.com',
   address: 'Lajopi Cesia, Adjumani town, Uganda',
 
-  // PLACEHOLDER
+  // PLACEHOLDER — replace with real Google Maps embed URL when ready
   mapEmbedUrl: 'PLACEHOLDER_GOOGLE_MAPS_EMBED_URL',
 
-  // PLACEHOLDER
+  // Opening hours — Verified: Open 24 hours
   openingHours: {
-    reception: 'PLACEHOLDER_RECEPTION_HOURS',
-    restaurant: 'PLACEHOLDER_RESTAURANT_HOURS',
-    bar: 'PLACEHOLDER_BAR_HOURS'
+    reception: 'Open 24 hours',
+    restaurant: 'Open 24 hours',
+    bar: 'Open 24 hours'
   },
 
-  // PLACEHOLDER
+  // PLACEHOLDER — add real social links when available
   social: {
     instagram: 'PLACEHOLDER_INSTAGRAM_URL',
     facebook: 'PLACEHOLDER_FACEBOOK_URL',

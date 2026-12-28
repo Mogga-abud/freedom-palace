@@ -21,7 +21,6 @@ export default function Accommodation() {
         if (mounted) setRooms(Array.isArray(data) ? data : []);
       })
       .catch(() => {
-        // 500 / 404 / network — silently fall through to "coming soon"
         if (mounted) setRooms([]);
       })
       .finally(() => {
@@ -37,11 +36,26 @@ export default function Accommodation() {
         description="Browse Freedom Palace rooms — comfort, quality, and professional guest service in Adjumani."
       />
 
-      <section className="bg-navy text-warmwhite py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold mb-4">Stay With Us</p>
-          <h1 className="font-serif text-4xl md:text-5xl text-warmwhite">Accommodation</h1>
-          <p className="mt-6 text-warmwhite/80 leading-relaxed">
+      {/* HERO with bedroom background */}
+      <section className="relative h-[60vh] min-h-[420px] flex items-center justify-center overflow-hidden">
+        <img
+          src="/images/room-1.jpg"
+          alt="Freedom Palace bedroom"
+          className="absolute inset-0 w-full h-full object-cover scale-105 animate-[kenburns_18s_ease-in-out_infinite_alternate]"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src =
+              'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1920&q=80';
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/60 to-navy/80" />
+
+        <div className="relative text-center px-4 max-w-3xl">
+          <p className="text-xs uppercase tracking-[0.4em] text-gold mb-4">Stay With Us</p>
+          <h1 className="font-serif text-5xl md:text-6xl text-warmwhite leading-tight">
+            Accommodation
+          </h1>
+          <div className="w-16 h-px bg-gold mx-auto my-6" />
+          <p className="text-warmwhite/85 text-lg leading-relaxed">
             Comfortable rooms, modern facilities, and a relaxing environment — with professional guest service from
             check-in to check-out.
           </p>

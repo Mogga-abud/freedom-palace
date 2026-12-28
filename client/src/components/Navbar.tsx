@@ -24,11 +24,6 @@ export function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
-  // Close on route change (defensive)
-  useEffect(() => {
-    setOpen(false);
-  }, []);
-
   return (
     <header
       className="sticky top-0 z-40 transition-all duration-500 ease-out"
@@ -124,11 +119,11 @@ export function Navbar() {
       {/* Full-screen mobile menu overlay */}
       {open && (
         <div
-          className="lg:hidden fixed inset-0 top-0 z-50 bg-warmwhite flex flex-col"
+          className="lg:hidden fixed inset-0 z-50 h-[100dvh] bg-warmwhite flex flex-col"
           role="dialog"
           aria-modal="true"
         >
-          {/* Top bar with logo + close */}
+          {/* Top bar */}
           <div className="w-full px-4 sm:px-6 h-20 flex items-center justify-between border-b border-softgrey shrink-0">
             <Link
               to="/"
@@ -147,8 +142,8 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Links — scrollable if needed */}
-          <nav className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-1">
+          {/* Nav links — proper flex sizing so they always show */}
+          <nav className="flex-1 min-h-0 overflow-y-auto px-6 py-6 flex flex-col gap-1">
             {links.map((l) => (
               <NavLink
                 key={l.to}

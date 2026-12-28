@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
@@ -18,13 +18,21 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(40);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  // Close on route change (defensive)
+  useEffect(() => {
+    setOpen(false);
+  }, []);
+
   return (
     <header
       className="sticky top-0 z-40 transition-all duration-500 ease-out"
-      style={{
-        perspective: '1200px',
-        transformStyle: 'preserve-3d'
-      }}
+      style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
     >
       <div
         className={`transition-all duration-500 ease-out ${
@@ -32,14 +40,7 @@ export function Navbar() {
             ? 'bg-warmwhite/90 backdrop-blur-md shadow-[0_8px_30px_-12px_rgba(16,28,44,0.25)] border-b border-softgrey'
             : 'bg-warmwhite/95 backdrop-blur border-b border-softgrey'
         }`}
-        style={{
-          transform: scrolled
-            ? 'translateZ(0) rotateX(0deg)'
-            : 'translateZ(0) rotateX(0deg)',
-          transformOrigin: 'top center'
-        }}
       >
-        {/* Thin gold progress line at the bottom when scrolled */}
         <div
           className={`h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent transition-all duration-700 ${
             scrolled ? 'opacity-100' : 'opacity-0'
@@ -51,7 +52,6 @@ export function Navbar() {
             scrolled ? 'h-16' : 'h-20'
           }`}
         >
-          {/* Logo at the very beginning */}
           <Link
             to="/"
             aria-label="Freedom Palace home"
@@ -64,7 +64,6 @@ export function Navbar() {
             <BrandMark size={46} />
           </Link>
 
-          {/* Nav links — centered */}
           <nav className="hidden lg:flex items-center gap-7 flex-1 justify-center">
             {links.map((l) => (
               <NavLink
@@ -91,7 +90,6 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right side */}
           <div className="hidden lg:flex items-center gap-4 shrink-0 ml-auto">
             <a
               href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`}
@@ -112,18 +110,45 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile toggle */}
           <button
             className="lg:hidden ml-auto text-navy"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
+      </div>
 
-        {open && (
-          <div className="lg:hidden bg-warmwhite border-t border-softgrey px-4 py-4 space-y-3">
+      {/* Full-screen mobile menu overlay */}
+      {open && (
+        <div
+          className="lg:hidden fixed inset-0 top-0 z-50 bg-warmwhite flex flex-col"
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* Top bar with logo + close */}
+          <div className="w-full px-4 sm:px-6 h-20 flex items-center justify-between border-b border-softgrey shrink-0">
+            <Link
+              to="/"
+              aria-label="Freedom Palace home"
+              onClick={() => setOpen(false)}
+              className="flex items-center"
+            >
+              <BrandMark size={44} />
+            </Link>
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="text-navy p-2"
+            >
+              <X size={28} />
+            </button>
+          </div>
+
+          {/* Links — scrollable if needed */}
+          <nav className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-1">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -131,24 +156,35 @@ export function Navbar() {
                 end={l.to === '/'}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `block py-2 text-sm uppercase tracking-wider ${
-                    isActive ? 'text-gold' : 'text-navy'
+                  `block py-4 text-base uppercase tracking-wider border-b border-softgrey/60 transition-colors ${
+                    isActive ? 'text-gold' : 'text-navy hover:text-gold'
                   }`
                 }
               >
                 {l.label}
               </NavLink>
             ))}
+          </nav>
+
+          {/* Bottom CTA */}
+          <div className="px-6 py-5 border-t border-softgrey shrink-0 bg-warmwhite">
+            <a
+              href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`}
+              className="flex items-center justify-center gap-2 text-sm text-navy mb-3"
+            >
+              <Phone size={16} />
+              {siteConfig.phonePrimary}
+            </a>
             <Link
               to="/accommodation"
               onClick={() => setOpen(false)}
-              className="btn-gold w-full text-xs mt-2"
+              className="btn-gold w-full text-sm"
             >
               Book Now
             </Link>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 }

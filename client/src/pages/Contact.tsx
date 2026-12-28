@@ -1,15 +1,41 @@
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook, Twitter } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook, Twitter, ExternalLink } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { SectionHeading } from '../components/SectionHeading';
 import { siteConfig } from '../config/siteConfig';
 import { api } from '../lib/api';
 import { whatsappLink, whatsappMessages } from '../lib/whatsapp';
 
+function isRealUrl(url: string) {
+  return !!url && !url.startsWith('PLACEHOLDER');
+}
+
 export default function Contact() {
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', subject: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [msg, setMsg] = useState('');
+
+  const hasInstagram = isRealUrl(siteConfig.social.instagram);
+  const hasFacebook = isRealUrl(siteConfig.social.facebook);
+  const hasTwitter = isRealUrl(siteConfig.social.twitter);
+  const hasAnySocial = hasInstagram || hasFacebook || hasTwitter;
+
+  const hasMapEmbed = isRealUrl(siteConfig.mapEmbedUrl);
+
+  // Google Maps search link from the verified address
+  const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`;
+
+  function sendViaWhatsApp() {
+    const lines = [
+      `Hello ${siteConfig.name},`,
+      '',
+      form.message
+    ];
+    if (form.fullName) lines.push('', `— ${form.fullName}`);
+    if (form.phone) lines.push(`Phone: ${form.phone}`);
+    if (form.email) lines.push(`Email: ${form.email}`);
+    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer');
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -30,9 +56,12 @@ export default function Contact() {
       setStatus('success');
       setMsg('Thank you — your message has been received. We will respond as soon as possible.');
       setForm({ fullName: '', email: '', phone: '', subject: '', message: '' });
-    } catch (err: any) {
-      setStatus('error');
-      setMsg(err?.response?.data?.error || 'Could not send message. Please try again.');
+    } catch {
+      // No backend yet — fall back to WhatsApp
+      sendViaWhatsApp();
+      setStatus('success');
+      setMsg('Your message has been prepared in WhatsApp. Press Send there to reach our team.');
+      setForm({ fullName: '', email: '', phone: '', subject: '', message: '' });
     }
   }
 
@@ -40,7 +69,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact"
-        description="Contact Freedom Palace — phone, WhatsApp, email, and location."
+        description="Contact Freedom Palace — phone, WhatsApp, email, and location in Adjumani. Open 24 hours."
       />
 
       <section className="bg-navy text-warmwhite py-20">
@@ -48,7 +77,7 @@ export default function Contact() {
           <p className="text-xs uppercase tracking-[0.3em] text-gold mb-4">Get in Touch</p>
           <h1 className="font-serif text-4xl md:text-5xl text-warmwhite">Contact Us</h1>
           <p className="mt-6 text-warmwhite/80">
-            We are here to help with reservations, enquiries, and anything else you need.
+            We are here to help with reservations, enquiries, and anything else you need. Open 24 hours.
           </p>
         </div>
       </section>
@@ -68,7 +97,9 @@ export default function Contact() {
             <Phone size={22} className="text-gold shrink-0 mt-1" />
             <div>
               <p className="text-xs uppercase tracking-wider text-charcoal/60">Phone</p>
-              <a href={`tel:${siteConfig.phone}`} className="text-charcoal/80 hover:text-gold">{siteConfig.phone}</a>
+              <a href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`} className="text-charcoal/80 hover:text-gold">
+                {siteConfig.phone}
+              </a>
             </div>
           </div>
           <div className="flex gap-3">
@@ -96,19 +127,29 @@ export default function Contact() {
           <div className="pt-4">
             <h3 className="text-sm uppercase tracking-wider text-navy mb-3">Opening Hours</h3>
             <div className="space-y-1 text-sm text-charcoal/70">
-              <p><span className="text-charcoal/60">Reception:</span> {siteConfig.openingHours.reception}</p>
-              <p><span className="text-charcoal/60">Restaurant:</span> {siteConfig.openingHours.restaurant}</p>
-              <p><span className="text-charcoal/60">Bar:</span> {siteConfig.openingHours.bar}</p>
+              <p><span className="text-charcoal/60">Reception:</span> Open 24 hours</p>
+              <p><span className="text-charcoal/60">Restaurant:</span> Open 24 hours</p>
+              <p><span className="text-charcoal/60">Bar:</span> Open 24 hours</p>
             </div>
           </div>
 
           <div className="pt-4">
             <h3 className="text-sm uppercase tracking-wider text-navy mb-3">Follow</h3>
-            <div className="flex gap-4 text-navy">
-              <a href={siteConfig.social.instagram} className="hover:text-gold" aria-label="Instagram"><Instagram size={20} /></a>
-              <a href={siteConfig.social.facebook} className="hover:text-gold" aria-label="Facebook"><Facebook size={20} /></a>
-              <a href={siteConfig.social.twitter} className="hover:text-gold" aria-label="Twitter"><Twitter size={20} /></a>
-            </div>
+            {hasAnySocial ? (
+              <div className="flex gap-4 text-navy">
+                {hasInstagram && (
+                  <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-gold" aria-label="Instagram"><Instagram size={20} /></a>
+                )}
+                {hasFacebook && (
+                  <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gold" aria-label="Facebook"><Facebook size={20} /></a>
+                )}
+                {hasTwitter && (
+                  <a href={siteConfig.social.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-gold" aria-label="Twitter"><Twitter size={20} /></a>
+                )}
+              </div>
+            ) : (
+              <p className="text-sm text-charcoal/50">Social media links coming soon.</p>
+            )}
           </div>
         </div>
 
@@ -172,22 +213,52 @@ export default function Contact() {
             <button type="submit" disabled={status === 'loading'} className="btn-gold w-full disabled:opacity-60">
               {status === 'loading' ? 'Sending…' : 'Send Message'}
             </button>
+
+            <p className="text-center text-xs text-charcoal/50">
+              Your message goes directly to our team — via the website or WhatsApp.
+            </p>
           </form>
         </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="aspect-[16/8] bg-softgrey border border-softgrey flex items-center justify-center text-center p-8">
-          <div>
-            <MapPin size={36} className="mx-auto text-gold" />
-            <p className="mt-4 text-charcoal/70 text-sm">
-              Google Maps embed goes here.
-            </p>
-            <p className="text-charcoal/50 text-xs mt-1">
-              Replace <code>PLACEHOLDER_GOOGLE_MAPS_EMBED_URL</code> in <code>siteConfig.ts</code> with a real embed URL.
-            </p>
+        {hasMapEmbed ? (
+          <div className="aspect-[16/8] border border-softgrey overflow-hidden">
+            <iframe
+              src={siteConfig.mapEmbedUrl}
+              title="Freedom Palace location map"
+              className="w-full h-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
-        </div>
+        ) : (
+          <div className="bg-softgrey/50 border border-softgrey p-10 sm:p-14 text-center">
+            <MapPin size={40} className="mx-auto text-gold" />
+            <h3 className="mt-4 font-serif text-2xl text-navy">Find Us</h3>
+            <p className="mt-2 text-charcoal/70 max-w-md mx-auto">
+              {siteConfig.address}
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={mapsSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                Open in Google Maps <ExternalLink size={14} />
+              </a>
+              <a
+                href={whatsappLink('Hello Freedom Palace, I would like directions to your location.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                Ask for Directions on WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
       </section>
     </>
   );

@@ -6,20 +6,27 @@ import { RoomCard } from '../components/RoomCard';
 import { RoomModal } from '../components/RoomModal';
 import { api } from '../lib/api';
 import { Room } from '../types';
+import { siteConfig } from '../config/siteConfig';
 import { whatsappLink, whatsappMessages } from '../lib/whatsapp';
 
 export default function Accommodation() {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState<Room | null>(null);
 
   useEffect(() => {
     let mounted = true;
     api.get('/rooms')
-      .then(({ data }) => { if (mounted) setRooms(data); })
-      .catch(() => { if (mounted) setError('Unable to load rooms right now. Please try again shortly.'); })
-      .finally(() => { if (mounted) setLoading(false); });
+      .then(({ data }) => {
+        if (mounted) setRooms(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        // 500 / 404 / network — silently fall through to "coming soon"
+        if (mounted) setRooms([]);
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
     return () => { mounted = false; };
   }, []);
 
@@ -27,7 +34,7 @@ export default function Accommodation() {
     <>
       <Seo
         title="Accommodation"
-        description="Browse Freedom Palace rooms — comfort, quality, and professional guest service."
+        description="Browse Freedom Palace rooms — comfort, quality, and professional guest service in Adjumani."
       />
 
       <section className="bg-navy text-warmwhite py-20">
@@ -56,38 +63,33 @@ export default function Accommodation() {
           </div>
         )}
 
-        {error && (
-          <div className="text-center py-12">
-            <p className="text-charcoal/70">{error}</p>
-            <a
-              href={whatsappLink(whatsappMessages.bookRoom())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline mt-6 inline-flex"
-            >
-              Enquire via WhatsApp
-            </a>
-          </div>
-        )}
-
-        {!loading && !error && rooms.length === 0 && (
-          <div className="text-center py-12">
+        {!loading && rooms.length === 0 && (
+          <div className="text-center py-12 bg-white border border-softgrey">
             <BedDouble size={40} className="mx-auto text-gold" />
-            <p className="mt-4 text-charcoal/70">
-              Room details are being updated. Please check back shortly or contact us directly.
+            <h3 className="mt-4 font-serif text-2xl text-navy">Rooms Coming Soon</h3>
+            <p className="mt-3 text-charcoal/70 max-w-md mx-auto">
+              Our room listings are being finalized. In the meantime, contact us directly to check availability and book a room.
             </p>
-            <a
-              href={whatsappLink(whatsappMessages.bookRoom())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold mt-6 inline-flex"
-            >
-              Book via WhatsApp
-            </a>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={whatsappLink(whatsappMessages.bookRoom())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                Book via WhatsApp
+              </a>
+              <a
+                href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`}
+                className="btn-outline"
+              >
+                Call {siteConfig.phonePrimary}
+              </a>
+            </div>
           </div>
         )}
 
-        {!loading && !error && rooms.length > 0 && (
+        {!loading && rooms.length > 0 && (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {rooms.map((room) => (
               <RoomCard key={room.id} room={room} onOpen={setActive} />

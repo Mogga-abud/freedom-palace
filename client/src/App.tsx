@@ -1,5 +1,6 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { ScrollToTop } from './components/ScrollToTop';
 import Home from './pages/Home';
 import Accommodation from './pages/Accommodation';
 import Restaurant from './pages/Restaurant';
@@ -22,16 +23,19 @@ function NotFound() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/accommodation" element={<Accommodation />} />
-        <Route path="/restaurant" element={<Restaurant />} />
-        <Route path="/bar" element={<Bar />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/accommodation" element={<Accommodation />} />
+          <Route path="/restaurant" element={<Restaurant />} />
+          <Route path="/bar" element={<Bar />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
